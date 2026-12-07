@@ -78,9 +78,15 @@ public class MobHealthCommand {
 						} else if ("off".equals(state) || "false".equals(state)) {
 							newVal = false;
 							setter.accept(config, false);
-						} else {
+						} else if ("toggle".equals(state)) {
 							toggler.accept(config);
 							newVal = getter.test(config);
+						} else {
+							context.getSource().sendError(
+								Component.literal("Invalid state '" + state + "'. Use: on, off, or toggle.")
+									.withStyle(ChatFormatting.RED)
+							);
+							return 0;
 						}
 						CustomizableHealthConfig.save();
 						context.getSource().sendFeedback(
@@ -189,7 +195,18 @@ public class MobHealthCommand {
 								})
 								.executes(context -> {
 									String raw = StringArgumentType.getString(context, "position").toLowerCase(Locale.ROOT);
-									IndicatorPosition selected = "below".equals(raw) ? IndicatorPosition.BELOW_NAME : IndicatorPosition.ABOVE_NAME;
+									IndicatorPosition selected;
+									if ("above".equals(raw)) {
+										selected = IndicatorPosition.ABOVE_NAME;
+									} else if ("below".equals(raw)) {
+										selected = IndicatorPosition.BELOW_NAME;
+									} else {
+										context.getSource().sendError(
+											Component.literal("Invalid position '" + raw + "'. Available: above, below")
+												.withStyle(ChatFormatting.RED)
+										);
+										return 0;
+									}
 									CustomizableHealthConfig config = CustomizableHealthConfig.get();
 									config.position = selected;
 									CustomizableHealthConfig.save();

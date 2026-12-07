@@ -54,6 +54,7 @@ public class CustomizableMobsHealthIndicatorClient implements ClientModInitializ
 
 		// 3. Register memory management events to prevent UUID accumulation
 		ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> HealthTracker.forget(entity.getUUID()));
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> HealthTracker.clear());
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> HealthTracker.clear());
 
 		// 4. Register tick listener for responsive keybind handling

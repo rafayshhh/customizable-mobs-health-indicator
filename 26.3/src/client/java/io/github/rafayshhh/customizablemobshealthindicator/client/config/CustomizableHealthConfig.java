@@ -200,6 +200,9 @@ public class CustomizableHealthConfig {
 		if (config.heartTexture == null) {
 			config.heartTexture = HeartTextureStyle.VANILLA;
 		}
+		if (!Float.isFinite(config.maxDistance)) {
+			config.maxDistance = 32.0f;
+		}
 		config.maxDistance = Math.clamp(config.maxDistance, 8.0f, 64.0f);
 	}
 }

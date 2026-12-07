@@ -127,4 +127,38 @@ class HealthComponentBuilderTest {
 		List<Component> lifesteal = HealthComponentBuilder.buildRows(info, HealthPreset.LIFESTEAL, config);
 		assertEquals(1, lifesteal.size(), "Lifesteal preset should produce 1 row");
 	}
+
+	@Test
+	void testFullAndHalfHearts() {
+		// 19 HP out of 20 max HP -> 9 full hearts + 1 half heart = 10 glyphs
+		HealthInfo info = HealthInfo.of(19.0f, 20.0f, 0.0f);
+		List<Component> rows = HealthComponentBuilder.buildRows(info, HealthPreset.HEARTS, config);
+		assertEquals(1, rows.size());
+		String row = rows.get(0).getString();
+		assertEquals(10, row.length());
+		assertTrue(row.endsWith(HealthComponentBuilder.SPRITE_HALF), "19/20 HP should end with a half heart");
+	}
+
+	@Test
+	void testZeroHealthProducesEmptyContainers() {
+		HealthInfo info = HealthInfo.of(0.0f, 20.0f, 0.0f);
+		List<Component> rows = HealthComponentBuilder.buildRows(info, HealthPreset.HEARTS, config);
+		assertEquals(1, rows.size());
+		String row = rows.get(0).getString();
+		assertEquals(10, row.length());
+		assertEquals(HealthComponentBuilder.SPRITE_CONTAINER.repeat(10), row, "0/20 HP should render 10 empty containers");
+	}
+
+	@Test
+	void testFractionalHealth() {
+		// 0.5f -> 1 half heart + 9 empty containers
+		HealthInfo half = HealthInfo.of(0.5f, 20.0f, 0.0f);
+		String halfRow = HealthComponentBuilder.buildRows(half, HealthPreset.HEARTS, config).get(0).getString();
+		assertTrue(halfRow.startsWith(HealthComponentBuilder.SPRITE_HALF), "0.5 HP should render a half heart");
+
+		// 19.7f -> 9 full hearts + 1 half heart (19.7 % 2.0 = 1.7 >= 0.5)
+		HealthInfo frac = HealthInfo.of(19.7f, 20.0f, 0.0f);
+		String fracRow = HealthComponentBuilder.buildRows(frac, HealthPreset.HEARTS, config).get(0).getString();
+		assertTrue(fracRow.endsWith(HealthComponentBuilder.SPRITE_HALF), "19.7 HP should render 9 full + 1 half heart");
+	}
 }

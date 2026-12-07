@@ -38,17 +38,12 @@ public class HealthRenderer {
 			return;
 		}
 
-		// Retrieve extracted health
+		// Retrieve cached health rows
 		if (!(state instanceof HealthRenderStateAccessor accessor)) {
 			return;
 		}
-		HealthInfo info = accessor.cmhi$getHealthInfo();
-		if (info == null) {
-			return;
-		}
-
-		List<Component> rows = HealthComponentBuilder.buildRows(info, config.preset, config);
-		if (rows.isEmpty()) {
+		List<Component> rows = accessor.cmhi$getHealthRows();
+		if (rows == null || rows.isEmpty()) {
 			return;
 		}
 

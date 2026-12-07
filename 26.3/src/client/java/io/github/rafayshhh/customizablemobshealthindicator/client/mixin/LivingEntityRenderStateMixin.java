@@ -7,12 +7,14 @@ import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
+import java.util.List;
+
 @Mixin(LivingEntityRenderState.class)
 public class LivingEntityRenderStateMixin implements HealthRenderStateAccessor {
 	@Unique
 	private HealthInfo cmhi$healthInfo;
 	@Unique
-	private Component cmhi$healthComponent;
+	private List<Component> cmhi$healthRows;
 
 	@Override
 	public HealthInfo cmhi$getHealthInfo() {
@@ -25,12 +27,12 @@ public class LivingEntityRenderStateMixin implements HealthRenderStateAccessor {
 	}
 
 	@Override
-	public Component cmhi$getHealthComponent() {
-		return this.cmhi$healthComponent;
+	public List<Component> cmhi$getHealthRows() {
+		return this.cmhi$healthRows;
 	}
 
 	@Override
-	public void cmhi$setHealthComponent(Component component) {
-		this.cmhi$healthComponent = component;
+	public void cmhi$setHealthRows(List<Component> rows) {
+		this.cmhi$healthRows = rows;
 	}
 }

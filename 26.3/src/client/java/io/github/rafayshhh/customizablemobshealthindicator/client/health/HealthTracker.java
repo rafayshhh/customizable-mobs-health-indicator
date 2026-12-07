@@ -100,19 +100,23 @@ public class HealthTracker {
 	public static void forget(UUID uuid) {
 		if (uuid != null) {
 			MAX_HEALTH_CACHE.remove(uuid);
+			HealthComponentCache.forget(uuid);
 		}
 	}
 
 	public static void clear() {
 		MAX_HEALTH_CACHE.clear();
+		HealthComponentCache.clear();
 	}
 
 	private static float updateMaxHealth(UUID uuid, float health, float maxHealth) {
-		float observedHighest = Math.max(maxHealth, health);
+		float safeMax = Float.isFinite(maxHealth) ? maxHealth : 1.0f;
+		float safeHealth = Float.isFinite(health) ? health : 0.0f;
+		float observedHighest = Math.max(1.0f, Math.max(safeMax, safeHealth));
 		if (MAX_HEALTH_CACHE.size() > 1000) {
 			MAX_HEALTH_CACHE.clear();
 		}
 		Float cached = MAX_HEALTH_CACHE.compute(uuid, (k, prev) -> prev == null ? observedHighest : Math.max(prev, observedHighest));
-		return Math.max(maxHealth, cached != null ? cached : observedHighest);
+		return Math.max(safeMax, cached != null ? cached : observedHighest);
 	}
 }

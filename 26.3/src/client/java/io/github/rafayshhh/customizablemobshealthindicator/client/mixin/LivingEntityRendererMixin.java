@@ -2,7 +2,7 @@ package io.github.rafayshhh.customizablemobshealthindicator.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.rafayshhh.customizablemobshealthindicator.client.config.CustomizableHealthConfig;
-import io.github.rafayshhh.customizablemobshealthindicator.client.health.HealthComponentBuilder;
+import io.github.rafayshhh.customizablemobshealthindicator.client.health.HealthComponentCache;
 import io.github.rafayshhh.customizablemobshealthindicator.client.health.HealthInfo;
 import io.github.rafayshhh.customizablemobshealthindicator.client.health.HealthTracker;
 import io.github.rafayshhh.customizablemobshealthindicator.client.render.HealthRenderStateAccessor;
@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,8 +32,7 @@ public class LivingEntityRendererMixin {
 
 	@Inject(
 		method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
-		at = @At("TAIL"),
-		require = 0
+		at = @At("TAIL")
 	)
 	private void onExtractRenderState(LivingEntity entity, LivingEntityRenderState state, float tickDelta, CallbackInfo ci) {
 		HealthRenderStateAccessor accessor = (HealthRenderStateAccessor) state;
@@ -42,14 +40,14 @@ public class LivingEntityRendererMixin {
 		// Strictly ignore players and avatars
 		if (entity instanceof Player || entity instanceof Avatar || state instanceof AvatarRenderState) {
 			accessor.cmhi$setHealthInfo(null);
-			accessor.cmhi$setHealthComponent(null);
+			accessor.cmhi$setHealthRows(null);
 			return;
 		}
 
 		CustomizableHealthConfig config = CustomizableHealthConfig.get();
 		if (!config.enabled) {
 			accessor.cmhi$setHealthInfo(null);
-			accessor.cmhi$setHealthComponent(null);
+			accessor.cmhi$setHealthRows(null);
 			return;
 		}
 
@@ -57,7 +55,7 @@ public class LivingEntityRendererMixin {
 		float maxDist = config.maxDistance;
 		if (state.distanceToCameraSq > (maxDist * maxDist)) {
 			accessor.cmhi$setHealthInfo(null);
-			accessor.cmhi$setHealthComponent(null);
+			accessor.cmhi$setHealthRows(null);
 			return;
 		}
 
@@ -65,8 +63,7 @@ public class LivingEntityRendererMixin {
 		accessor.cmhi$setHealthInfo(info);
 
 		if (info != null) {
-			Component component = HealthComponentBuilder.build(info, config.preset, config);
-			accessor.cmhi$setHealthComponent(component);
+			accessor.cmhi$setHealthRows(HealthComponentCache.getOrBuild(entity.getUUID(), info, config));
 
 			// Ensure nameTagAttachment is calculated for mobs without custom names
 			if (state.nameTagAttachment == null) {
@@ -78,14 +75,13 @@ public class LivingEntityRendererMixin {
 				}
 			}
 		} else {
-			accessor.cmhi$setHealthComponent(null);
+			accessor.cmhi$setHealthRows(null);
 		}
 	}
 
 	@Inject(
 		method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
-		at = @At("TAIL"),
-		require = 0
+		at = @At("TAIL")
 	)
 	private void onSubmit(LivingEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState, CallbackInfo ci) {
 		HealthRenderer.render(state, poseStack, submitNodeCollector, cameraRenderState);
