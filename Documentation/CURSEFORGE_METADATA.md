@@ -13,6 +13,44 @@ Overhead mob health indicators with authentic heart textures, RPG tiered hearts 
 
 ---
 
+## CurseForge File Details: 1.0.1 for Minecraft 26.3
+
+- **Project name:** `Customizable Mobs Health Indicator`
+- **File title:** `1.0.1 - Minecraft 26.3`
+- **Version number:** `1.0.1`
+- **Supported Minecraft version:** `26.3`
+- **Mod loader:** `Fabric`
+- **Java:** `25 or newer`
+- **Release type:** `Release`
+- **Required dependency:** Fabric API `0.166.2+26.3`
+- **Optional dependency:** Mod Menu `21.0.1 or newer`
+- **Upload file:** `26.3/build/libs/customizable-mobs-health-indicator-1.0.1.jar`
+- **GitHub source:** https://github.com/rafayshhh/customizable-mobs-health-indicator
+- **Issue tracker:** https://github.com/rafayshhh/customizable-mobs-health-indicator/issues
+
+### CurseForge File Changelog
+
+```markdown
+### Customizable Mobs Health Indicator 1.0.1 for Minecraft 26.3 (Fabric)
+
+Patch release for Minecraft 26.3 on Fabric.
+
+- Fixed fractional mob health rounding in the Classic Hearts preset so partial HP is represented consistently in half-heart increments.
+- Fixed number formatting for very large health values to avoid integer overflow and scientific notation.
+- Added settings, preset, and keybinding showcase images to the GitHub README.
+- Client-side only; no server installation required.
+```
+
+### CurseForge Upload Checklist
+
+- [ ] Upload `customizable-mobs-health-indicator-1.0.1.jar`.
+- [ ] Set file title to `1.0.1 - Minecraft 26.3` and version number to `1.0.1`.
+- [ ] Select Minecraft `26.3`, Fabric, and Release.
+- [ ] Mark Fabric API as required and Mod Menu as optional.
+- [ ] Paste the changelog above and publish the file.
+
+---
+
 ## Description (HTML / Rich Text for CurseForge)
 
 ```html

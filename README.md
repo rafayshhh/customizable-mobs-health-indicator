@@ -66,6 +66,22 @@
 
 ---
 
+## 🖼️ Screenshots
+
+### Settings Screen
+
+![Customizable Mobs Health Indicator settings screen](Assets/showcase/settings-screen.png)
+
+### Display Presets
+
+![Classic hearts, numeric health, health bar, and detailed display presets](Assets/showcase/display-presets.png)
+
+### Keybindings
+
+![Default keybindings for opening settings and toggling mob indicators](Assets/showcase/keybinds.png)
+
+---
+
 ## ⌨️ Default Controls & Commands
 
 ### Keybindings

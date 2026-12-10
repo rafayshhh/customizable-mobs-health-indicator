@@ -38,6 +38,21 @@ class HealthComponentBuilderTest {
 		assertEquals("0", HealthComponentBuilder.formatNumber(Float.NaN));
 		assertEquals("0", HealthComponentBuilder.formatNumber(Float.POSITIVE_INFINITY));
 		assertEquals("-0.3", HealthComponentBuilder.formatNumber(-0.3f));
+		assertEquals("3000000000", HealthComponentBuilder.formatNumber(3_000_000_000.0f));
+	}
+
+	@Test
+	void testFractionalHealthRoundsUpConsistentlyAtWholeHeartBoundaries() {
+		String oneAndHalfHp = HealthComponentBuilder.buildRows(
+			HealthInfo.of(1.5f, 20.0f, 0.0f), HealthPreset.HEARTS, config
+		).get(0).getString();
+		assertTrue(oneAndHalfHp.startsWith(HealthComponentBuilder.SPRITE_FULL), "1.5 HP rounds up to one full heart");
+		assertFalse(oneAndHalfHp.startsWith(HealthComponentBuilder.SPRITE_HALF), "1.5 HP must not be rendered as only half a heart");
+
+		String threeAndHalfHp = HealthComponentBuilder.buildRows(
+			HealthInfo.of(3.5f, 20.0f, 0.0f), HealthPreset.HEARTS, config
+		).get(0).getString();
+		assertTrue(threeAndHalfHp.startsWith(HealthComponentBuilder.SPRITE_FULL.repeat(2)), "3.5 HP rounds up to two full hearts");
 	}
 	@Test
 	void testSmallMobProducesExactHearts() {
@@ -173,9 +188,9 @@ class HealthComponentBuilderTest {
 		String halfRow = HealthComponentBuilder.buildRows(half, HealthPreset.HEARTS, config).get(0).getString();
 		assertTrue(halfRow.startsWith(HealthComponentBuilder.SPRITE_HALF), "0.5 HP should render a half heart");
 
-		// 19.7f -> 9 full hearts + 1 half heart (19.7 % 2.0 = 1.7 >= 0.5)
+		// 19.7f rounds up to 20 HP -> 10 full hearts
 		HealthInfo frac = HealthInfo.of(19.7f, 20.0f, 0.0f);
 		String fracRow = HealthComponentBuilder.buildRows(frac, HealthPreset.HEARTS, config).get(0).getString();
-		assertTrue(fracRow.endsWith(HealthComponentBuilder.SPRITE_HALF), "19.7 HP should render 9 full + 1 half heart");
+		assertEquals(HealthComponentBuilder.SPRITE_FULL.repeat(10), fracRow, "19.7 HP should round up to 10 full hearts");
 	}
 }

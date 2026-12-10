@@ -2,6 +2,15 @@
 
 All notable changes to the "Customizable Mobs Health Indicator" project will be documented in this file.
 
+## [1.0.1] - 2026-12-10
+
+### Fixed
+- Fractional mob health now rounds up consistently to the next half-heart when displayed in the Classic Hearts preset.
+- Large finite health values are formatted without integer overflow or scientific notation.
+
+### Added
+- Updated GitHub README showcase images for the settings screen, display presets, and keybindings.
+
 ## [1.0.0] - Official Release - Modern Overhead Mob Health Indicators for Fabric 26.3
 
 **Customizable Mobs Health Indicator v1.0.0** is the debut release for Minecraft 26.3 on Fabric (Client-Only).
