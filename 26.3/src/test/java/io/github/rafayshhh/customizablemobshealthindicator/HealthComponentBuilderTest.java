@@ -23,6 +23,23 @@ class HealthComponentBuilderTest {
 	}
 
 	@Test
+	void testFractionalHealthRoundsUpToVisibleHalfHearts() {
+		HealthInfo tiny = HealthInfo.of(0.2f, 20.0f, 0.0f);
+		String tinyRow = HealthComponentBuilder.buildRows(tiny, HealthPreset.HEARTS, config).get(0).getString();
+		assertTrue(tinyRow.startsWith(HealthComponentBuilder.SPRITE_HALF), "Any positive sub-heart health should remain visible");
+
+		HealthInfo absorption = HealthInfo.of(20.0f, 20.0f, 0.2f);
+		List<Component> rows = HealthComponentBuilder.buildRows(absorption, HealthPreset.HEARTS, config);
+		assertTrue(rows.get(1).getString().startsWith(HealthComponentBuilder.SPRITE_ABS_HALF), "Any positive sub-heart absorption should remain visible");
+	}
+
+	@Test
+	void testNumberFormattingHandlesNonFiniteAndNegativeFractions() {
+		assertEquals("0", HealthComponentBuilder.formatNumber(Float.NaN));
+		assertEquals("0", HealthComponentBuilder.formatNumber(Float.POSITIVE_INFINITY));
+		assertEquals("-0.3", HealthComponentBuilder.formatNumber(-0.3f));
+	}
+	@Test
 	void testSmallMobProducesExactHearts() {
 		// Chicken: 4 HP (2 hearts) -> must show exactly 2 hearts, not 10 containers!
 		HealthInfo chicken = HealthInfo.of(4.0f, 4.0f, 0.0f);

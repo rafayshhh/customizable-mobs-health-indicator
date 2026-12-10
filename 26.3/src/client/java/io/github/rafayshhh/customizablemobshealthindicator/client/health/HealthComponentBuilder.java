@@ -127,12 +127,14 @@ public class HealthComponentBuilder {
 		float maxHealth = Math.max(1.0f, info.maxHealth());
 		float absorption = (config.showAbsorption && info.hasAbsorption()) ? info.absorption() : 0.0f;
 
+		int totalHalfHearts = (int) Math.ceil(health - 0.0001f);
 		int fullHearts = (int) (health / 2.0f);
-		boolean halfHeart = (health % 2.0f) >= 0.5f;
+		boolean halfHeart = (totalHalfHearts % 2) == 1 || (health % 2.0f) >= 0.5f;
 		int totalContainers = Math.max(1, (int) Math.ceil(maxHealth / 2.0f));
 
-		int goldFullHearts = (int) (absorption / 2.0f);
-		boolean goldHalfHeart = (absorption % 2.0f) >= 0.5f;
+		int totalAbsHalfHearts = (int) Math.ceil(absorption - 0.0001f);
+		int goldFullHearts = totalAbsHalfHearts / 2;
+		boolean goldHalfHeart = (totalAbsHalfHearts % 2) == 1;
 
 		boolean useTextured = config.heartTexture != HeartTextureStyle.UNICODE;
 		boolean isHardcore = config.heartTexture == HeartTextureStyle.HARDCORE;
@@ -381,11 +383,16 @@ public class HealthComponentBuilder {
 	}
 
 	public static String formatNumber(float val) {
+		if (!Float.isFinite(val)) {
+			return "0";
+		}
 		int rounded = Math.round(val);
 		if (Math.abs(val - rounded) < 0.05f) {
 			return Integer.toString(rounded);
 		}
 		int tenths = Math.round(val * 10.0f);
-		return (tenths / 10) + "." + Math.abs(tenths % 10);
+		String sign = tenths < 0 ? "-" : "";
+		int absTenths = Math.abs(tenths);
+		return sign + (absTenths / 10) + "." + (absTenths % 10);
 	}
 }
