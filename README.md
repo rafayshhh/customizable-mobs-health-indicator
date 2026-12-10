@@ -23,7 +23,7 @@
 
 | Minecraft Version | Mod Loader | Java Version | Directory | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **26.3** | Fabric Loader | Java 25+ | [`26.3`](26.3) | Ready for Release |
+| **26.3** | Fabric Loader | Java 25+ | [`26.3`](26.3) | Released: [v1.0.1](https://github.com/rafayshhh/customizable-mobs-health-indicator/releases/tag/v1.0.1) |
 
 ---
 

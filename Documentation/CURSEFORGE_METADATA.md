@@ -25,6 +25,7 @@ Overhead mob health indicators with authentic heart textures, RPG tiered hearts 
 - **Required dependency:** Fabric API `0.166.2+26.3`
 - **Optional dependency:** Mod Menu `21.0.1 or newer`
 - **Upload file:** `26.3/build/libs/customizable-mobs-health-indicator-1.0.1.jar`
+- **GitHub release:** https://github.com/rafayshhh/customizable-mobs-health-indicator/releases/tag/v1.0.1
 - **GitHub source:** https://github.com/rafayshhh/customizable-mobs-health-indicator
 - **Issue tracker:** https://github.com/rafayshhh/customizable-mobs-health-indicator/issues
 
