@@ -1,5 +1,9 @@
 # Changelog
 
+## Clarification · 2026-12-19
+
+In 1.0.1, Classic Hearts draws up to ten hearts per row. Extra hearts and absorption wrap to additional rows. The RPG / Hearts preset retains the command value `lifesteal`.
+
 All notable changes to the "Customizable Mobs Health Indicator" project will be documented in this file.
 
 ## [1.0.1] - 2026-12-10
