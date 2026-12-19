@@ -18,7 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 /**
- * Main client entrypoint for Customizable Mobs Health Indicator.
+ * Main client entrypoint for Shhh Mob Health Bars.
  * Handles keybinding registration, command registration, lifecycle event hooks, and user feedback.
  */
 public class CustomizableMobsHealthIndicatorClient implements ClientModInitializer {

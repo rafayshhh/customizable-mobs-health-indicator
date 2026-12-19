@@ -157,7 +157,7 @@ class HealthComponentBuilderTest {
 		assertEquals(1, numeric.size(), "Numeric preset should produce 1 row");
 
 		List<Component> lifesteal = HealthComponentBuilder.buildRows(info, HealthPreset.LIFESTEAL, config);
-		assertEquals(1, lifesteal.size(), "Lifesteal preset should produce 1 row");
+		assertEquals(1, lifesteal.size(), "RPG / Hearts preset should produce 1 row");
 	}
 
 	@Test

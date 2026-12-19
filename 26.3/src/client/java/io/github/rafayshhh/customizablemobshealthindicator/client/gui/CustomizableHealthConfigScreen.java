@@ -14,7 +14,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 /**
- * In-game configuration screen for Customizable Mobs Health Indicator.
+ * In-game configuration screen for Shhh Mob Health Bars.
  * Balanced 2-column responsive layout preventing screen overflow on all GUI scales.
  */
 public class CustomizableHealthConfigScreen extends Screen {

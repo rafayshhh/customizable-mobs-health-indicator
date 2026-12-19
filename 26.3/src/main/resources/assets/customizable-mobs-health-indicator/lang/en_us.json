@@ -1,12 +1,12 @@
 {
-	"modmenu.nameTranslation.customizable-mobs-health-indicator": "Customizable Mobs Health Indicator",
-	"modmenu.descriptionTranslation.customizable-mobs-health-indicator": "A fully customizable mob health indicator mod with multiple visual presets, RPG tiered hearts, client commands, and comprehensive mob category filtering.",
+	"modmenu.nameTranslation.customizable-mobs-health-indicator": "Shhh Mob Health Bars",
+	"modmenu.descriptionTranslation.customizable-mobs-health-indicator": "Show health above mobs and bosses, filter targets and display Classic Hearts in rows of up to ten.",
 
-	"key.category.customizable-mobs-health-indicator.main": "Customizable Mobs Health Indicator",
+	"key.category.customizable-mobs-health-indicator.main": "Shhh Mob Health Bars",
 	"key.customizable-mobs-health-indicator.toggle": "Toggle Mob Health Indicators",
 	"key.customizable-mobs-health-indicator.settings": "Open Mob Health Settings Screen",
 
-	"customizable-mobs-health-indicator.config.title": "Customizable Mobs Health Indicator Settings",
+	"customizable-mobs-health-indicator.config.title": "Shhh Mob Health Bars Settings",
 	"customizable-mobs-health-indicator.config.enabled": "Mob Indicators",
 	"customizable-mobs-health-indicator.config.preset": "Preset",
 	"customizable-mobs-health-indicator.config.position": "Position",
@@ -66,6 +66,6 @@
 	"customizable-mobs-health-indicator.command.invisible_status": "Hide invisible mobs: %s",
 	"customizable-mobs-health-indicator.command.color_grading_status": "Dynamic color grading: %s",
 	"customizable-mobs-health-indicator.command.reset_success": "All settings have been reset to factory defaults.",
-	"customizable-mobs-health-indicator.command.status_title": "=== Customizable Mobs Health Indicator Status ===",
-	"customizable-mobs-health-indicator.command.help_header": "--- Customizable Mobs Health Indicator Commands ---"
+	"customizable-mobs-health-indicator.command.status_title": "=== Shhh Mob Health Bars Status ===",
+	"customizable-mobs-health-indicator.command.help_header": "--- Shhh Mob Health Bars Commands ---"
 }

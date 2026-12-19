@@ -6,7 +6,7 @@ import org.slf4j.LoggerFactory;
 
 public class CustomizableMobsHealthIndicator {
 	public static final String MOD_ID = "customizable-mobs-health-indicator";
-	public static final String MOD_NAME = "Customizable Mobs Health Indicator";
+	public static final String MOD_NAME = "Shhh Mob Health Bars";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static Identifier id(String path) {

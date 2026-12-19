@@ -2,13 +2,13 @@
 	"schemaVersion": 1,
 	"id": "customizable-mobs-health-indicator",
 	"version": "${version}",
-	"name": "Customizable Mobs Health Indicator",
-	"description": "A fully customizable overhead mob health indicator mod for Minecraft.",
+	"name": "Shhh Mob Health Bars",
+	"description": "Show health above mobs and bosses, filter targets and display Classic Hearts in rows of up to ten.",
 	"authors": [
 		"RafayShhh"
 	],
 	"contact": {
-		"homepage": "https://github.com/rafayshhh/customizable-mobs-health-indicator",
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/customizable-mobs-health-indicator",
 		"sources": "https://github.com/rafayshhh/customizable-mobs-health-indicator",
 		"issues": "https://github.com/rafayshhh/customizable-mobs-health-indicator/issues"
 	},

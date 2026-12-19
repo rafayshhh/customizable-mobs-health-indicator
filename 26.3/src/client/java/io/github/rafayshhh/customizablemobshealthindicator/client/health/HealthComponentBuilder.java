@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * Formats HealthInfo into rich, styled Component instances based on active preset.
- * Renders authentic vanilla 9x9 textured pixel-art heart sprites, RPG Tiered Hearts,
+ * Renders authentic vanilla 9x9 textured pixel-art heart sprites, Classic Hearts in rows of up to ten,
  * and high-contrast HUD typography.
  */
 public class HealthComponentBuilder {
@@ -32,10 +32,10 @@ public class HealthComponentBuilder {
 	public static final String SPRITE_CONTAINER = "\uE002";    // Vanilla Empty Heart Container
 	public static final String SPRITE_ABS_FULL = "\uE003";     // Vanilla Golden Apple Absorption Full Heart
 	public static final String SPRITE_ABS_HALF = "\uE004";     // Vanilla Golden Apple Absorption Half Heart
-	public static final String SPRITE_TIER_2 = "\uE005";       // Lifesteal/RPG Tier 2 Radiant Gold Heart
-	public static final String SPRITE_TIER_3 = "\uE006";       // Lifesteal/RPG Tier 3 Emerald Lime Heart
-	public static final String SPRITE_TIER_4 = "\uE007";       // Lifesteal/RPG Tier 4 Diamond Cyan Heart
-	public static final String SPRITE_TIER_5 = "\uE008";       // Lifesteal/RPG Tier 5 Ender Magenta Heart
+	public static final String SPRITE_TIER_2 = "\uE005";       // Legacy tier 2 Radiant Gold Heart
+	public static final String SPRITE_TIER_3 = "\uE006";       // Legacy tier 3 Emerald Lime Heart
+	public static final String SPRITE_TIER_4 = "\uE007";       // Legacy tier 4 Diamond Cyan Heart
+	public static final String SPRITE_TIER_5 = "\uE008";       // Legacy tier 5 Ender Magenta Heart
 	public static final String SPRITE_HC_FULL = "\uE009";      // Hardcore Full Heart
 	public static final String SPRITE_HC_HALF = "\uE00A";      // Hardcore Half Heart
 	public static final String SPRITE_HC_CONTAINER = "\uE00B"; // Hardcore Empty Container
@@ -304,7 +304,7 @@ public class HealthComponentBuilder {
 	}
 
 	/**
-	 * Preset 5: Lifesteal / RPG
+	 * Preset 5: RPG / Hearts
 	 * Example: "[Heart Sprite] 17/20 Hearts  34/40 HP (+4.0 [Gold Heart Sprite])"
 	 */
 	private static Component buildLifesteal(HealthInfo info, CustomizableHealthConfig config) {

@@ -13,7 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Thread-safe configuration manager for Customizable Mobs Health Indicator.
+ * Thread-safe configuration manager for Shhh Mob Health Bars.
  * Handles loading, dirty-check saving, sanitization, and automatic error recovery.
  */
 public class CustomizableHealthConfig {
