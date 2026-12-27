@@ -8,6 +8,8 @@ Track the health of nearby mobs and bosses and choose which creatures get an ove
 
 ## Installation
 
+For **Fabric 26.3**, open [GitHub release v1.0.1](https://github.com/rafayshhh/customizable-mobs-health-indicator/releases/tag/v1.0.1) and select `customizable-mobs-health-indicator-1.0.1.jar` under **Assets**.
+
 | Minecraft Java | Loader | Required mods | Optional |
 | --- | --- | --- | --- |
 | 26.3 · Java 25 | Fabric 0.20.1+ | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) for 26.3 | Mod Menu |
